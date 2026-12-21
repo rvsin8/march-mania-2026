@@ -1,0 +1,20 @@
+use strict;
+use warnings;
+use Test::More;
+
+open my $old, '<:raw', 'index.html' or die $!;
+my $before = do { local $/; <$old> };
+close $old;
+is(system($^X, 'render.pl'), 0, 'rebuild succeeds');
+open my $fh, '<:raw', 'index.html' or die $!;
+my $page = do { local $/; <$fh> };
+is($page, $before, 'committed entry is a deterministic build');
+my @folds = $page =~ /<details>/g;
+is(scalar @folds, 27, '27 archived fold disclosures');
+like($page, qr/0\.19361.*0\.19463.*0\.19475/, 'mens notebook means match');
+like($page, qr/0\.14355.*0\.14330.*0\.14350/, 'womens notebook means match');
+like($page, qr/5 of 15 seasons improved vs stack.*6 of 12 seasons improved vs stack/s, 'paired changes have correct signs');
+my @links = $page =~ /href="#([^"]+)"/g;
+ok(!grep({ $page !~ /id="\Q$_\E"/ } @links), 'all in-page links resolve');
+unlike($page, qr/<script\b/, 'no browser scripting');
+done_testing();

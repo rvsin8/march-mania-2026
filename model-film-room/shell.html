@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the buzzer · March Mania evidence</title>
+<style>{{CSS}}</style>
+<a class="skip" href="#men">Skip to archived fold results</a>
+<header><div class="court" aria-hidden="true"><span></span></div><p class="kicker">March Mania / Model film room</p><h1>After the<br>buzzer.</h1><p>Did the extra calibration step make the model more accurate? Open a season to see what changed after stacking and what the simpler margin model scored.</p>
+<nav aria-label="Division shortcuts"><a href="#men">Men’s seasons</a><a href="#women">Women’s seasons</a><a href="#method">How to read it</a></nav></header>
+<main>
+{{PANELS}}
+<aside id="method" tabindex="-1"><h2>What the board measures</h2><p><b>Brier score</b> is the mean squared difference between a prediction and the observed 0 or 1 outcome. Lower is better. The bars show calibrated minus stacked Brier, so a bar left of zero is an improvement.</p><p>The notebook trained each outer fold on earlier seasons and held out the displayed season. The comparison is descriptive, uses printed five-decimal scores, and is not a 2026 validation or a bracket. The archived Stage 2 submission preview does not include matching outcomes or a full predictions CSV.</p><a href="https://github.com/rvsin8/march-mania-2026/blob/7534913042af6ffce3a4856aff55f5362e796700/notebooks/march-mania-2026-calibrated-margin-model%20%288%29.ipynb">Inspect the saved notebook</a></aside>
+</main>
+</html>
