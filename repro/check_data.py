@@ -29,14 +29,15 @@ def check(directory):
     for key,required in REQUIRED.items():
         p=d/f"{key}.csv"
         with p.open(newline="",encoding="utf-8-sig") as f:
-            reader=csv.reader(f);header=next(reader,[])
+            reader=csv.reader(f, strict=True);header=next(reader,[])
             if len(header)!=len(set(header)) or not required<=set(header):raise ValueError(f"{p.name}: missing/duplicate columns {sorted(required-set(header))}")
-            try:
-                row=next(reader)
-                if len(row)!=len(header):raise ValueError(f"{p.name}: ragged initial row")
-            except StopIteration:raise ValueError(f"{p.name}: empty input") from None
-        report[p.name]={"bytes":p.stat().st_size,"sha256":digest(p),"header":header}
-    return {"competition":"march-machine-learning-mania-2026","files":report,"status":"input headers and bytes only; not a model rerun"}
+            count=0
+            for row in reader:
+                count+=1
+                if len(row)!=len(header):raise ValueError(f"{p.name}: ragged CSV record at line {reader.line_num}")
+            if count==0:raise ValueError(f"{p.name}: empty input")
+        report[p.name]={"bytes":p.stat().st_size,"sha256":digest(p),"header":header,"rows":count}
+    return {"competition":"march-machine-learning-mania-2026","files":report,"status":"input structure, record counts and bytes only; not a model rerun"}
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("dataset_dir",type=Path);p.add_argument("--output",type=Path)
     a=p.parse_args();r=json.dumps(check(a.dataset_dir),indent=2)+"\n"
